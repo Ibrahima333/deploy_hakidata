@@ -1,0 +1,131 @@
+╔══════════════════════════════════════════════════════════════════╗
+║              HAKIDATA — Guide de démarrage rapide                ║
+╚══════════════════════════════════════════════════════════════════╝
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ÉTAPE 1 — Choisissez votre dossier selon votre système
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  📁 mac/        → Pour les ordinateurs Apple (macOS)
+  📁 linux/      → Pour les serveurs Linux (Ubuntu / Debian)
+  📁 windows/    → Pour les ordinateurs Windows
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ÉTAPE 2 — Prérequis
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Mac / Windows — installez Docker Desktop avant de continuer :
+  → https://www.docker.com/products/docker-desktop/
+    Après installation, lancez Docker Desktop et attendez que
+    l'icône de baleine 🐳 soit stable dans la barre des tâches.
+
+  Linux — Docker sera installé automatiquement par le script.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ÉTAPE 3 — Première installation
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Mac — ouvrez un Terminal dans ce dossier, tapez :
+    bash mac/lancer.sh
+
+  Linux — ouvrez un Terminal dans ce dossier, tapez :
+    bash linux/lancer.sh
+
+  Windows — allez dans le dossier windows/ et
+    double-cliquez sur lancer.bat
+    (Si Windows bloque → clic droit → "Exécuter en tant qu'administrateur")
+
+  → Le script génère automatiquement un fichier .env sécurisé
+    et vous demande de renseigner votre DOCKERHUB_TOKEN.
+
+  Une fois le fichier .env généré :
+  1. Ouvrez le fichier .env avec un éditeur de texte
+  2. Renseignez la valeur DOCKERHUB_TOKEN (fournie par HakiData)
+  3. Relancez le script
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Connexion à l'application
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🌐  Adresse :      http://localhost:3000
+  📧  Email :        admin@hakidata.local    (modifiable dans .env)
+  🔑  Mot de passe : HakiData2026            (modifiable dans .env)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Scripts disponibles
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Mac / Linux                   Windows (dossier windows/)
+  ──────────────────────────    ──────────────────────────
+  bash mac/lancer.sh            lancer.bat       → Démarrer
+  bash mac/arreter.sh           arreter.bat      → Arrêter
+  bash mac/mettre-a-jour.sh                      → Mettre à jour
+  bash mac/voir_logs.sh         voir_logs.bat    → Voir les erreurs
+  bash mac/restaurer.sh                          → Restaurer une sauvegarde
+
+  (remplacez mac/ par linux/ si vous êtes sur Linux)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Sauvegarde automatique des données
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  La sauvegarde est automatique : chaque nuit à 2h00, HakiData
+  exporte la base de données dans le dossier backups/.
+
+  → Les 30 dernières sauvegardes sont conservées (~1 mois)
+  → Les sauvegardes survivent à un redémarrage complet
+
+  Pour voir les sauvegardes disponibles :
+    ls backups/
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Récupérer les données après un problème
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Étape 1 — Vérifier que l'application est démarrée :
+    bash mac/lancer.sh   (ou linux/lancer.sh)
+
+  Étape 2 — Lancer la restauration :
+    bash mac/restaurer.sh   (ou linux/restaurer.sh)
+
+  → Le script liste les sauvegardes disponibles,
+    demande confirmation, puis restaure automatiquement.
+
+  ⚠ La restauration écrase les données actuelles.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Sécurité
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ⚠ Le fichier .env contient des clés de sécurité propres à votre
+    installation. Ne le partagez jamais et gardez-en une copie
+    de sauvegarde.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Problèmes fréquents
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ❌ "docker n'est pas reconnu"
+     → Installez et démarrez Docker Desktop (Mac/Windows).
+       Sur Linux, relancez le script, il installe Docker seul.
+
+  ❌ "port already in use" (port déjà utilisé)
+     → Un autre programme utilise le port 3000.
+       Modifiez "3000:80" → "3001:80" dans docker-compose.prod.yml
+
+  ❌ L'application ne répond pas
+     → Lancez voir_logs pour diagnostiquer.
+
+  ❌ DOCKERHUB_TOKEN invalide
+     → Contactez le support HakiData pour obtenir un nouveau token.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
